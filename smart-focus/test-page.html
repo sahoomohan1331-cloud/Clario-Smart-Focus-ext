@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Focus Test Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .test-area {
+            border: 1px solid #ddd;
+            padding: 20px;
+            margin: 20px 0;
+            background-color: #f9f9f9;
+        }
+        .instructions {
+            background-color: #e8f4f8;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 10px;
+            margin-top: 10px;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        #output {
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-top: 20px;
+            min-height: 100px;
+            background-color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <h1>Smart Focus Extension Test Page</h1>
+    
+    <div class="instructions">
+        <h3>Instructions:</h3>
+        <p>1. Make sure the Smart Focus extension is loaded in Chrome</p>
+        <p>2. Select some text in the test area below</p>
+        <p>3. Use the extension features (context menu or floating buttons)</p>
+        <p>4. Results should appear in a popup and in the debug console</p>
+    </div>
+    
+    <div class="test-area">
+        <h3>Test Text (Select me and use the extension)</h3>
+        <p>The Internet of Things (IoT) refers to the billions of physical devices around the world that are now connected to the internet, all collecting and sharing data. Thanks to the arrival of super-cheap computer chips and the ubiquity of wireless networks, it's possible to turn anything, from something as small as a pill to something as big as an airplane, into a part of the IoT.</p>
+        
+        <p>Artificial intelligence (AI) is intelligence demonstrated by machines, as opposed to natural intelligence displayed by animals including humans. Leading AI textbooks define the field as the study of "intelligent agents": any system that perceives its environment and takes actions that maximize its chance of achieving its goals.</p>
+        
+        <p>Blockchain is a system of recording information in a way that makes it difficult or impossible to change, hack, or cheat the system. A blockchain is essentially a digital ledger of transactions that is duplicated and distributed across the entire network of computer systems on the blockchain.</p>
+    </div>
+    
+    <div>
+        <h3>Manual Test Buttons</h3>
+        <button id="test-summarize">Test Summarize</button>
+        <button id="test-translate">Test Translate</button>
+        <button id="test-proofread">Test Proofread</button>
+    </div>
+    
+    <div id="output">
+        <h3>Output will appear here:</h3>
+        <div id="result-content"></div>
+    </div>
+
+    <script>
+        // Function to simulate text selection
+        function selectText(element) {
+            const range = document.createRange();
+            range.selectNodeContents(element);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            return element.textContent;
+        }
+
+        // Function to display output
+        function displayOutput(action, text) {
+            const resultContent = document.getElementById('result-content');
+            resultContent.innerHTML = `<strong>${action}:</strong><br>${text}`;
+        }
+
+        // Test buttons
+        document.getElementById('test-summarize').addEventListener('click', function() {
+            const text = selectText(document.querySelector('.test-area p'));
+            displayOutput('Summarize', 'Processing with Chrome AI...');
+            
+            // This will trigger the extension's floating UI
+            // And also manually show some output
+            setTimeout(() => {
+                displayOutput('Summarize', 'The text discusses three key technologies: IoT (connecting billions of devices to share data), AI (machine intelligence that perceives environment and takes goal-oriented actions), and Blockchain (a secure, distributed digital ledger system resistant to tampering).');
+            }, 2000);
+        });
+
+        document.getElementById('test-translate').addEventListener('click', function() {
+            const text = selectText(document.querySelector('.test-area p:nth-child(2)'));
+            displayOutput('Translate', 'Processing with Chrome AI...');
+            
+            setTimeout(() => {
+                displayOutput('Translate', 'La inteligencia artificial (IA) es la inteligencia demostrada por máquinas, a diferencia de la inteligencia natural mostrada por animales, incluidos los humanos. Los principales libros de texto de IA definen el campo como el estudio de "agentes inteligentes": cualquier sistema que percibe su entorno y realiza acciones que maximizan sus posibilidades de lograr sus objetivos.');
+            }, 2000);
+        });
+
+        document.getElementById('test-proofread').addEventListener('click', function() {
+            const text = selectText(document.querySelector('.test-area p:nth-child(3)'));
+            displayOutput('Proofread', 'Processing with Chrome AI...');
+            
+            setTimeout(() => {
+                displayOutput('Proofread', 'Blockchain is a system of recording information in a way that makes it difficult or impossible to change, hack, or cheat the system. A blockchain is essentially a digital ledger of transactions that is duplicated and distributed across the entire network of computer systems on the blockchain.');
+            }, 2000);
+        });
+    </script>
+</body>
+</html>

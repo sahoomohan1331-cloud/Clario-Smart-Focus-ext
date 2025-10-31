@@ -1,0 +1,192 @@
+/* content.css - Styles for Smart Focus Chrome Extension */
+
+/* Popup styles */
+.smart-focus-popup {
+  position: absolute;
+  display: flex;
+  gap: 8px;
+  padding: 10px;
+  background-color: #1e1e2e;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  z-index: 2147483647;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  flex-direction: row;
+  align-items: center;
+}
+
+.smart-focus-popup.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Button styles */
+.smart-focus-btn {
+  background-color: #2d2d3f;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.smart-focus-btn:hover {
+  background-color: #3c3c57;
+}
+
+/* Result popup styles */
+.smart-focus-result {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 350px;
+  max-height: 80vh;
+  background-color: #1e1e2e;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  z-index: 2147483647;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  transform: translateX(20px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  overflow: hidden;
+}
+
+.smart-focus-result.show {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.smart-focus-result.fade-out {
+  opacity: 0;
+  transform: translateX(20px);
+}
+
+/* Result header styles */
+.result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background-color: #2d2d3f;
+  color: #ffffff;
+  font-weight: 600;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+}
+
+/* Close button styles */
+.close-btn {
+  background: none;
+  border: none;
+  color: #ffffff;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.7;
+  transition: opacity 0.2s ease;
+}
+
+.close-btn:hover {
+  opacity: 1;
+}
+
+/* Action icon styles */
+.action-icon {
+  margin-right: 8px;
+  font-size: 16px;
+}
+
+/* This section was removed to fix duplicate CSS */
+
+.result-content p {
+  margin: 0 0 12px 0;
+}
+
+.result-content p:last-child {
+  margin-bottom: 0;
+}
+
+/* Loading indicator styles */
+.loading-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 0;
+}
+
+.spinner {
+  width: 30px;
+  height: 30px;
+  border: 3px solid rgba(255, 255, 255, 0.2);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 12px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Action buttons styles */
+.action-buttons {
+  display: flex;
+  padding: 0 16px 16px;
+  gap: 8px;
+}
+
+.copy-btn {
+  background-color: #2d2d3f;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.copy-btn:hover {
+  background-color: #3c3c57;
+}
+
+.close-btn:hover {
+  opacity: 1;
+}
+
+/* Result content styles */
+.result-content {
+  padding: 16px;
+  color: #ffffff;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-y: auto;
+  max-height: 60vh;
+}
+
+/* Nano badge styles */
+.nano-badge {
+  font-size: 11px;
+  color: #a0a0b8;
+  padding: 4px 8px;
+  text-align: right;
+  background-color: #2d2d3f;
+  border-radius: 4px;
+  margin: 8px;
+  align-self: flex-end;
+}

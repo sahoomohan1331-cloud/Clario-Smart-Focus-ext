@@ -1,0 +1,76 @@
+/* App.css - Styles for the Smart Focus popup UI */
+
+.App {
+  text-align: center;
+}
+
+/* Custom animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Animation classes */
+.fade-in {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.slide-up {
+  animation: slideUp 0.3s ease-in-out;
+}
+
+/* Button styles */
+.btn {
+  @apply px-4 py-2 rounded-lg font-medium transition-colors;
+}
+
+.btn-primary {
+  @apply bg-primary hover:bg-primary-dark text-white;
+}
+
+.btn-outline {
+  @apply border border-primary text-primary hover:bg-primary hover:text-white;
+}
+
+/* Card styles */
+.card {
+  @apply bg-dark-lighter rounded-xl p-6 shadow-lg;
+}
+
+/* Badge styles */
+.badge {
+  @apply text-xs px-2 py-1 rounded-full;
+}
+
+.badge-primary {
+  @apply bg-primary text-white;
+}
+
+/* Nano badge */
+.nano-badge {
+  @apply text-xs text-gray-400 flex items-center gap-1;
+}
+
+.nano-badge::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background-color: #6366f1;
+  border-radius: 50%;
+}
