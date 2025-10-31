@@ -12,6 +12,7 @@
     "default_popup": "index.html",
     "default_title": "Smart Focus"
   },
+  "options_page": "options.html",
   "permissions": [
     "activeTab",
     "scripting",

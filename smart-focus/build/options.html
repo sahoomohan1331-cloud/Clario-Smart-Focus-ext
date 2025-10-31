@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Smart Focus Options</title>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:#0f172a; color:#e2e8f0; margin:0; }
+    .container { max-width: 640px; margin: 40px auto; padding: 24px; background:#1e1e2e; border-radius:12px; box-shadow:0 8px 30px rgba(0,0,0,.3); }
+    h1 { margin: 0 0 8px; font-size: 20px; color:#a5b4fc; }
+    p { margin: 0 0 16px; color:#cbd5e1; }
+    label { display:block; margin: 16px 0 8px; font-weight:600; }
+    input { width:100%; padding:10px 12px; border-radius:8px; border:1px solid #3c3c57; background:#0b1020; color:#e2e8f0; }
+    .row { display:flex; gap:12px; margin-top:16px; }
+    button { padding:10px 14px; border-radius:8px; border:1px solid #4f46e5; background:#4f46e5; color:#fff; cursor:pointer; }
+    button.secondary { background:#0b1020; color:#a5b4fc; }
+    .status { margin-top:12px; font-size:12px; color:#94a3b8; }
+  </style>
+  <script>
+    function byId(id){ return document.getElementById(id); }
+    async function load(){
+      chrome.storage.sync.get(["SMART_FOCUS_API_KEY","SMART_FOCUS_MODEL","SMART_FOCUS_TARGET_LANG"], (res)=>{
+        byId('apiKey').value = res.SMART_FOCUS_API_KEY || '';
+        byId('model').value = res.SMART_FOCUS_MODEL || 'gemini-1.5-flash';
+        byId('targetLang').value = res.SMART_FOCUS_TARGET_LANG || 'en';
+      });
+    }
+    async function save(){
+      const key = byId('apiKey').value.trim();
+      const model = byId('model').value.trim() || 'gemini-1.5-flash';
+      const target = byId('targetLang').value.trim() || 'en';
+      chrome.storage.sync.set({
+        SMART_FOCUS_API_KEY: key,
+        SMART_FOCUS_MODEL: model,
+        SMART_FOCUS_TARGET_LANG: target
+      }, ()=>{
+        byId('status').textContent = 'Saved';
+        setTimeout(()=> byId('status').textContent = '', 1500);
+      });
+    }
+    async function clearKey(){
+      chrome.storage.sync.remove(["SMART_FOCUS_API_KEY"], ()=>{
+        byId('apiKey').value = '';
+        byId('status').textContent = 'Key cleared';
+        setTimeout(()=> byId('status').textContent = '', 1500);
+      });
+    }
+    window.addEventListener('DOMContentLoaded', load);
+  </script>
+</head>
+<body>
+  <div class="container">
+    <h1>Smart Focus Settings</h1>
+    <p>Enter your Google Generative AI API key to enable real AI results.</p>
+
+    <label for="apiKey">API Key</label>
+    <input id="apiKey" type="password" placeholder="sk-..." />
+
+    <label for="model">Model</label>
+    <input id="model" type="text" value="gemini-1.5-flash" />
+
+    <label for="targetLang">Default target language (translate)</label>
+    <input id="targetLang" type="text" value="en" />
+
+    <div class="row">
+      <button onclick="save()">Save</button>
+      <button class="secondary" onclick="clearKey()">Clear key</button>
+    </div>
+    <div id="status" class="status"></div>
+  </div>
+</body>
+</html>
+

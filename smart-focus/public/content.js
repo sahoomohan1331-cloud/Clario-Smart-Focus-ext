@@ -1,6 +1,185 @@
 // content.js - Content script for Smart Focus Chrome Extension
 console.log("Smart Focus content script loaded");
 
+// FORCE OUTPUT TO SCREEN - Direct debug output
+function createDebugOutput() {
+  const debugOutput = document.createElement('div');
+  debugOutput.id = 'smart-focus-debug';
+  debugOutput.style.cssText = `
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 400px;
+    max-height: 300px;
+    overflow-y: auto;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 15px;
+    border-radius: 8px;
+    font-family: monospace;
+    z-index: 9999999;
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+    display: block !important;
+  `;
+  document.body.appendChild(debugOutput);
+  
+  // Add a title
+  const title = document.createElement('div');
+  title.textContent = 'Smart Focus Debug Output';
+  title.style.cssText = `
+    font-weight: bold;
+    margin-bottom: 10px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #555;
+  `;
+  debugOutput.appendChild(title);
+  
+  // Add content container
+  const content = document.createElement('div');
+  content.id = 'smart-focus-debug-content';
+  debugOutput.appendChild(content);
+  
+  // Add a test message
+  logToScreen('Debug console initialized', 'info');
+  logToScreen('TEST OUTPUT - If you see this, the debug console is working!', 'success');
+  
+  return debugOutput;
+}
+
+// Log message to screen
+function logToScreen(message, type = 'info') {
+  const debugContent = document.getElementById('smart-focus-debug-content');
+  if (!debugContent) {
+    createDebugOutput();
+    return logToScreen(message, type);
+  }
+  
+  const entry = document.createElement('div');
+  entry.style.cssText = `
+    margin-bottom: 5px;
+    padding: 5px;
+    border-radius: 4px;
+  `;
+  
+  // Set color based on type
+  switch(type) {
+    case 'error':
+      entry.style.backgroundColor = 'rgba(255, 0, 0, 0.3)';
+      break;
+    case 'success':
+      entry.style.backgroundColor = 'rgba(0, 255, 0, 0.3)';
+      break;
+    case 'warning':
+      entry.style.backgroundColor = 'rgba(255, 255, 0, 0.3)';
+      break;
+    default:
+      entry.style.backgroundColor = 'rgba(100, 100, 100, 0.3)';
+  }
+  
+  // Add timestamp
+  const time = new Date().toLocaleTimeString();
+  entry.innerHTML = `<span style="color:#aaa;">[${time}]</span> ${message}`;
+  
+  debugContent.appendChild(entry);
+  debugContent.scrollTop = debugContent.scrollHeight;
+}
+
+// Override console methods to also output to screen
+const originalConsole = {
+  log: console.log,
+  error: console.error,
+  warn: console.warn,
+  info: console.info
+};
+
+console.log = function() {
+  originalConsole.log.apply(console, arguments);
+  logToScreen(Array.from(arguments).join(' '), 'info');
+};
+
+console.error = function() {
+  originalConsole.error.apply(console, arguments);
+  logToScreen(Array.from(arguments).join(' '), 'error');
+};
+
+console.warn = function() {
+  originalConsole.warn.apply(console, arguments);
+  logToScreen(Array.from(arguments).join(' '), 'warning');
+};
+
+console.info = function() {
+  originalConsole.info.apply(console, arguments);
+  logToScreen(Array.from(arguments).join(' '), 'info');
+};
+
+// Initialize debug output immediately
+createDebugOutput();
+
+// Create a direct result popup that will always be visible
+function createDirectResultPopup() {
+  const resultPopup = document.createElement('div');
+  resultPopup.id = 'smart-focus-result';
+  resultPopup.style.cssText = `
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    max-width: 600px;
+    background: white;
+    color: black;
+    padding: 20px;
+    border-radius: 8px;
+    font-family: Arial, sans-serif;
+    z-index: 9999998;
+    box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    display: block !important;
+  `;
+  
+  // Add header
+  const header = document.createElement('div');
+  header.style.cssText = `
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+  `;
+  
+  const title = document.createElement('h3');
+  title.textContent = 'Smart Focus Result';
+  title.style.margin = '0';
+  
+  const closeBtn = document.createElement('button');
+  closeBtn.textContent = '×';
+  closeBtn.style.cssText = `
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+  `;
+  closeBtn.onclick = () => resultPopup.style.display = 'none';
+  
+  header.appendChild(title);
+  header.appendChild(closeBtn);
+  resultPopup.appendChild(header);
+  
+  // Add content container
+  const content = document.createElement('div');
+  content.id = 'smart-focus-result-content';
+  content.innerHTML = '<p>This is a test result. If you see this, the result popup is working!</p>';
+  resultPopup.appendChild(content);
+  
+  document.body.appendChild(resultPopup);
+  console.log("Direct result popup created and visible");
+  
+  return resultPopup;
+}
+
+// Initialize direct result popup immediately
+createDirectResultPopup();
+
 // Create and inject the floating popup
 function createFloatingPopup() {
   // Remove existing popup if any
